@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ document.title }}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container my-4">
+    <h1>{{ document.title }}</h1>
+
+    <p><strong>Дата оригинального документа:</strong> {{ document.date_original }}</p>
+    <p>{{ document.description }}</p>
+
+    {% if document.preview %}
+        <h4>Превью:</h4>
+        <img src="{{ document.preview.url }}" class="img-fluid mb-3">
+    {% endif %}
+
+    <h4>Документ:</h4>
+
+    {% if document.file.url|lower|stringformat:"s"|slice:"-4:" == ".pdf" %}
+    <iframe src="{{ document.file.url }}" width="100%" height="600" class="mb-3"></iframe>
+    {% else %}
+    <img src="{{ document.file.url }}" class="img-fluid mb-3">
+    {% endif %}
+
+    <a href="{{ document.file.url }}" download class="btn btn-success">Скачать документ</a>
+
+    {% if request.user.is_staff %}
+        <a href="{% url 'edit_document' document.id %}" class="btn btn-warning">Редактировать</a>
+        <a href="{% url 'delete_document' document.id %}" class="btn btn-danger">Удалить</a>
+    {% endif %}
+
+    <br><br>
+    <a href="{% url 'search' %}" class="btn btn-secondary">← Назад к поиску</a>
+</div>
+</body>
+</html>
